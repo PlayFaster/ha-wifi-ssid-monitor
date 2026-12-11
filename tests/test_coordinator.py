@@ -1832,7 +1832,7 @@ async def test_a_signal_unit_flip_can_actually_be_confirmed(
 # neither runs.
 #
 # These drive the same code through `aioclient_mock`, the fixture
-# `pytest-homeassistant-custom-component` provides for exactly this: it
+# `pytest-homeassistant` provides for exactly this: it
 # intercepts `async_get_clientsession`, so the real `WifiScanAPI` makes a real
 # request and gets a real response object back. No new dependency, and it is
 # the seam Home Assistant's own test suite uses.

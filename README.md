@@ -2,7 +2,7 @@
 
 # WiFi SSID Monitor for Home Assistant
 
-[![HACS Integration](https://img.shields.io/badge/HACS-Integration-orange.svg)](https://hacs.xyz/) [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5?logo=homeassistant&logoColor=white)](https://hacs.xyz/docs/faq/custom_repositories) [![Latest Release](https://img.shields.io/github/v/release/PlayFaster/ha-wifi-ssid-monitor?label=Release&logo=github)](https://github.com/PlayFaster/ha-wifi-ssid-monitor/releases) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) [![Validate](https://github.com/PlayFaster/ha-wifi-ssid-monitor/actions/workflows/validate.yaml/badge.svg)](https://github.com/PlayFaster/ha-wifi-ssid-monitor/actions/workflows/validate.yaml) ![Coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/PlayFaster/6d1d30e996dd53f04d2c2fc6b6cddece/raw/coverage.json) [![Last Commit](https://img.shields.io/github/last-commit/PlayFaster/ha-wifi-ssid-monitor?label=Last%20commit)](https://github.com/PlayFaster/ha-wifi-ssid-monitor/commits/main)
+[![Marketplace Integration](https://img.shields.io/badge/Marketplace-Integration-orange.svg)](https://hacs.xyz/) [![Marketplace Custom](https://img.shields.io/badge/Marketplace-Custom-41BDF5?logo=home-assistant&logoColor=white)](https://www.home-assistant.io/integrations/marketplace/#custom-repositories) [![Latest Release](https://img.shields.io/github/v/release/PlayFaster/ha-wifi-ssid-monitor?label=Release&logo=github)](https://github.com/PlayFaster/ha-wifi-ssid-monitor/releases) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0) [![Validate](https://github.com/PlayFaster/ha-wifi-ssid-monitor/actions/workflows/validate.yaml/badge.svg)](https://github.com/PlayFaster/ha-wifi-ssid-monitor/actions/workflows/validate.yaml) ![Coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/PlayFaster/6d1d30e996dd53f04d2c2fc6b6cddece/raw/coverage.json) [![Last Commit](https://img.shields.io/github/last-commit/PlayFaster/ha-wifi-ssid-monitor?label=Last%20commit)](https://github.com/PlayFaster/ha-wifi-ssid-monitor/commits/main)
 
 ---
 
@@ -81,6 +81,7 @@ A Home Assistant integration that monitors and reports on WiFi networks in your 
   - [🤝 Contributors \& Acknowledgements](#-contributors--acknowledgements)
   - [🔀 Other Options](#-other-options)
   - [📄 License](#-license)
+  - [🧩 Other Home Assistant Projects by PlayFaster](#-other-home-assistant-projects-by-playfaster)
 
 ## 🔧 Compatibility & Requirements
 
@@ -1359,19 +1360,18 @@ actions:
 
 ## 📥 Installation
 
-### ✨ HACS (Recommended)
+### ✨ Marketplace / HACS (Recommended)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=PlayFaster&repository=ha-wifi-ssid-monitor&category=integration)
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=PlayFaster&repository=ha-wifi-ssid-monitor&category=integration)
 
-Use the **shortcut badge** above, then proceed to Step 3 - or just …
-
-1. Add this [repository](https://github.com/PlayFaster/ha-wifi-ssid-monitor) as a **Custom Repository** in HACS:
-   - Open HACS in Home Assistant
-   - Click **Custom repositories** (⋮ menu)
-   - Add repository URL and Type: `Integration`
-2. Search for "WiFi SSID Monitor" and click **Download**
-3. Restart Home Assistant
-4. Go to **Settings > Devices & Services > Add Integration** and search for "WiFi SSID Monitor"
+- **Marketplace (Home Assistant 2026.11+):**
+  1. In **Settings > Marketplace**, select **Add from link** in the upper-right corner, enter `https://github.com/PlayFaster/ha-wifi-ssid-monitor`, and click **Add** (prompts for GitHub device sign-in).
+  2. Click **Install** (or use the **shortcut badge** above, then click **Install**).
+  3. Add the integration when prompted (or restart if a repair appears under **Settings > System > Repairs**).
+- **HACS (Home Assistant < 2026.11):**
+  1. In **HACS**, open the `⋮` menu -> **Custom repositories**, and add `https://github.com/PlayFaster/ha-wifi-ssid-monitor` with Type `Integration`.
+  2. Search for "WiFi SSID Monitor" and click **Download** (or use the **shortcut badge** above, then click **Download**).
+  3. Restart Home Assistant, then go to **Settings > Devices & Services > Add Integration** and search for "WiFi SSID Monitor".
 
 ### 💾 Manual Installation
 
@@ -1394,7 +1394,7 @@ Use the **shortcut badge** above, then proceed to Step 3 - or just …
 
 ### 🔄 Updating
 
-Standard HACS custom-repository integration update behavior:
+Standard Marketplace / HACS custom-repository integration update behavior:
 
 <details>
 
@@ -1402,7 +1402,8 @@ Standard HACS custom-repository integration update behavior:
 &nbsp; &nbsp; ➕ &nbsp; &nbsp; Click to Expand for Details:
 </summary><br>
 
-- New releases show up in **HACS** as normal. Update there, then restart Home Assistant.
+- **Marketplace (Home Assistant 2026.11+):** New releases appear under **Settings > Updates** (checked every 48 hours when GitHub is connected; not checked automatically without it). Update there, then restart Home Assistant.
+- **HACS (Home Assistant < 2026.11):** New releases show up in **HACS** as normal. Update there, then restart Home Assistant.
 - For manual installs: replace the `custom_components/wifi_ssid_monitor` folder and restart.
 - Your settings and entity customizations carry over - Configure options, renamed entities, enabled/disabled choices, and dashboards.
 - Any new entities in a release appear on the first restart after updating.
@@ -1908,7 +1909,7 @@ To remove the integration from Home Assistant:
 
 <br>
 
-To fully uninstall (HACS):
+To fully uninstall (Marketplace / HACS):
 
 <details>
 
@@ -1916,10 +1917,11 @@ To fully uninstall (HACS):
 &nbsp; &nbsp; ➕ &nbsp; &nbsp; Click to Expand for Details:
 </summary><br>
 
-1. Go to **HACS**.
-2. Find the **WiFi SSID Monitor** and click into it.
-3. Click the **three dots** (⋮) at the top right and select **Remove**.
-4. Restart Home Assistant.
+- **Marketplace (Home Assistant 2026.11+):**
+  1. Go to **Settings > Marketplace**, open **WiFi SSID Monitor**, click the **three dots** (⋮) at the top right, and select **Uninstall** (if the integration is still configured, choose **View integration** or **Delete and uninstall**).
+- **HACS (Home Assistant < 2026.11):**
+  1. Go to **HACS**, open **WiFi SSID Monitor**, click the **three dots** (⋮) at the top right, and select **Remove**.
+  2. **Restart** Home Assistant.
 
 ---
 
@@ -1961,4 +1963,16 @@ This project is licensed under the Apache License, Version 2.0. See [LICENSE](LI
 
 ---
 
+⭐ **Find this useful?** Please consider starring the repository on GitHub — it helps other Home Assistant users discover it.
+
 💬 **Questions or Issues?** Visit the [GitHub repository](https://github.com/PlayFaster/ha-wifi-ssid-monitor).
+
+## 🧩 Other Home Assistant Projects by PlayFaster
+
+| Project | Description |
+| :--- | :--- |
+| [UniFi Network Monitor](https://github.com/PlayFaster/ha-unifi-network-monitor) | WAN data usage, speedtests, latency, load balancing, and rogue AP alerts for UniFi Gateways |
+| [Huawei Router 5G Monitor](https://github.com/PlayFaster/ha-huawei-router-5g-monitor) | 5G/LTE signal stats, data projections, connected clients, and SMS management |
+| [ZTE Router 5G Monitor](https://github.com/PlayFaster/ha-zte-router-5g-monitor) | 5G/LTE signal stats (RSRP, SINR, SNR), data projections, and SMS management for ZTE CPEs |
+| [WiFi SSID Monitor](https://github.com/PlayFaster/ha-wifi-ssid-monitor) | **[THIS REPO]** Nearby WiFi SSID scanner, rogue AP alerts, and smart-device setup AP detection |
+| [Very Dark Black HA Theme](https://github.com/PlayFaster/very-dark-black-ha-theme) | Pure-black / AMOLED dark mode theme with bold accent color variants |

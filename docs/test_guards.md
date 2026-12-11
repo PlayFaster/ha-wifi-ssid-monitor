@@ -99,3 +99,7 @@ Regression guard for the specific miss found on 2026-07-27. `severity` and `netw
 ### `test_every_allowed_suppression_states_a_reason`
 
 The reason is the entire value of the allow-list. An entry with an empty or token justification is indistinguishable from one added to make a check pass, which is the thing being guarded against.
+
+### `test_every_live_entity_belongs_to_a_device`
+
+Every live entity must belong to a device. An entity without `device_info` is not rejected by Home Assistant; it registers and belongs to no device card.

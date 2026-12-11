@@ -1,6 +1,6 @@
 # Project Complexity & Health: ha-wifi-ssid-monitor
 
-**Last Measured:** 2026-10-04T17:47:56.485680+00:00 · **Release:** `2.0.5` · **Dev Version:** `2.0.5`
+**Last Measured:** 2026-12-11T14:00:06.511256+00:00 · **Release:** `2.0.5` · **Dev Version:** `2.0.5`
 
 ## 1. Executive Summary
 
@@ -12,7 +12,7 @@
 | **Danger Routines ($\ge 20$)** | **0** | Zero tolerance (refactor or decompose) |
 | **Elevated Routines ($10–19$)** | **3** | Monitor closely; candidate for cleanup |
 | **Mean Routine Length** | **12.8 code lines** | Target $\le 15$ code lines ideal |
-| **Largest Routine Length** | **105 code lines** | `_process_scan` in `coordinator.py` (Target $\le 40$ ideal, $> 80$ warn, $> 150$ fail) |
+| **Largest Routine Length** | **105 code lines** | `_process_scan` in `custom_components/wifi_ssid_monitor/coordinator.py` (Target $\le 40$ ideal, $> 80$ warn, $> 150$ fail) |
 | **Routines > 80 Code Lines** | **1** | Candidate for functional decomposition |
 | **Largest Module** | **546 code lines** | `coordinator.py` (Warn $> 1,500$ code lines module bloat) |
 | **Modules > 1,500 Code Lines** | **0** | Candidate for module decomposition |
@@ -26,8 +26,11 @@
 | **Static Entities** | **18 entities** | Scale indicator (`all_sensors.md`) |
 | **Platform SLOC / Entity** | **37.3 lines/entity** | Target 20 – 45 lines/entity declarative efficiency |
 | **Test-to-Source Ratio** | **2.43×** | 6,294 test lines ($\ge 1.5×$ recommended) |
-| **Pytest Coverage** | **100%** | 486 tests executed |
-| **Pytest Duration** | **113.75s** | Full test suite wall-clock execution time |
+| **Pytest Coverage** | **100%** | 480 tests executed |
+| **Test Decision Density** | **1.22 tests/branch** | 480 tests across 392 branches (Target $\ge 0.80$ · Strong regression depth) |
+| **Assertion Completeness** | **100.0%** | 364 test functions, 0 unasserted (`test_assertions.txt`) |
+| **Dynamic Sequence Depth** | **6 consecutive polls** | Deepest test lifecycle without stubbed seams (`test_depth.txt`) |
+| **Pytest Duration** | **108.45s** | Full test suite wall-clock execution time |
 
 ## 2. High Complexity Routines ($\ge 10$)
 

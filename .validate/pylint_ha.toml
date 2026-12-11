@@ -1,0 +1,11 @@
+# SYNCED FILE — DO NOT EDIT IN A PROJECT.
+# Edit dev-workbench/workbench/python/pylint_ha.toml and re-sync.
+#
+# Shared Pylint suppressions for every integration, appended by
+# .workbench/pylint_ha_check.py to core's [tool.pylint."MESSAGES CONTROL"].
+# A rule that does not apply to one project goes in that project's own
+# .validate/pylint_ha_project.toml (same keys, never synced); a single line
+# takes `# pylint: disable=<msg>` with a reason.
+
+enable = ["useless-suppression"]
+per-file-ignores = ["**/tests/**:home-assistant-argument-type"]

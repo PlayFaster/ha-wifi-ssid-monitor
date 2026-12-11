@@ -2,9 +2,23 @@
 
 All changes to this project will be documented in this file. This is the detailed changelog, to include non user facing changes and intra-release changes.
 
+> [!IMPORTANT]
+>
+> ## Authoring Rules for AI Agents & Maintainers (`changelog_format.md`)
+>
+> 1. **Header Titles (`CF-101`)**: Must be direct, technical noun phrases in the format `Subsystem: Action and Outcome`.
+>    - **Banned**: Narrative riddles, poetic titles, full sentences, or literary abstractions ("Establishment", "Overhaul", "A Dead Field", "Advent").
+> 2. **Bullet Points (`CF-202`)**: Lead with bold outcome/verdict first (`- **[Subject/Verdict]**: [concrete technical explanation]`).
+>    - **Banned**: Conversational storytelling, journey narration ("We noticed...", "After looking into..."), or burying the fix at the end.
+> 3. **Voice & Register**: Direct, objective systems engineering prose (US spelling).
+> 4. **Granular Bumps Invariance**: Dependency updates must use individual bullets (`- **Validate Bump**: Update <pkg> from <v1> to <v2>`). Never collapse or summarize multiple bumps into one prose sentence.
+> 5. **Standard Headings Only (`CF-201`)**: Open with `### Summary`, then use only: Added, Changed, Fixed, Removed, Security, Deprecated, Bumps, Tests, Verified, Notes, Documentation, Deferred, Declined, Known, Records. Never invent synonyms.
+> 6. **Problem-First Summary (`CF-203`)**: The `### Summary` opens with what was wrong or missing and why the change was made, then what changed. A bump-only entry or a release entry (`Release:` or `Release -` in its title) is excepted.
+
 ---
 
 - [Internal Detailed Changelog: WiFi SSID Monitor](#internal-detailed-changelog-wifi-ssid-monitor)
+  - [\[2.0.6-dev1\] - 2026-12-11 - Toolchain, Test Harness, Compatibility \& Documentation: Shared Sync, Pytest-HomeAssistant Migration, and HA 2026.12 Ledger](#206-dev1---2026-12-11---toolchain-test-harness-compatibility--documentation-shared-sync-pytest-homeassistant-migration-and-ha-202612-ledger)
   - [\[2.0.5\] - 2026-10-04 - Release: Minimum Home Assistant 2025.2.0; Rejected Scan Responses in Diagnostics; Malformed Reply Fix](#205---2026-10-04---release-minimum-home-assistant-202520-rejected-scan-responses-in-diagnostics-malformed-reply-fix)
   - [\[2.0.5\] - 2026-10-03 - Release: Minimum Home Assistant 2025.2.0; Rejected Scan Responses in the Diagnostics Download; Malformed Reply Fix](#205---2026-10-03---release-minimum-home-assistant-202520-rejected-scan-responses-in-the-diagnostics-download-malformed-reply-fix)
   - [\[2.0.5-dev10\] - 2026-10-03 - Mock Supervisor Scan Latency, Jitter and Intermittent Networks; Scan Behavior Reference; Queue Records](#205-dev10---2026-10-03---mock-supervisor-scan-latency-jitter-and-intermittent-networks-scan-behavior-reference-queue-records)
@@ -125,8 +139,45 @@ All changes to this project will be documented in this file. This is the detaile
   - [\[1.0.2\] - 2026-04-02 - Test Infrastructure: Mock Supervisor and Branding](#102---2026-04-02---test-infrastructure-mock-supervisor-and-branding)
   - [\[1.0.1\] - 2026-04-02 - Test Suite: Test Coverage to 99%](#101---2026-04-02---test-suite-test-coverage-to-99)
   - [\[1.0.0\] - 2026-04-01 - Initial Release: Custom Component for WiFi SSID Monitoring](#100---2026-04-01---initial-release-custom-component-for-wifi-ssid-monitoring)
+  - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [2.0.6-dev1] - 2026-12-11 - Toolchain, Test Harness, Compatibility & Documentation: Shared Sync, Pytest-HomeAssistant Migration, and HA 2026.12 Ledger
+
+### Summary
+
+After the `2.0.5` release, shared workbench tooling evolved through `dev-workbench` (`[v302]`–`[v346]`), the test harness moved from `pytest-homeassistant-custom-component` to `pytest-homeassistant`, and Home Assistant `2026.11`–`2026.12` compatibility audits introduced new deprecations and documentation requirements, leaving 27 files uncommitted in the working tree. This entry reconciles the synced CI workflows, Ruff/Pylint/schema validation configs, granular dependency bumps, test harness migration, `HAC-*` compatibility ledger updates, and refreshed README, roadmap, and complexity documentation.
+
+### Added
+
+- **Pylint HA Core Validation (`.validate/pylint_ha.toml`, `.vscode/tasks.json`, `.validate/version_matrix.json`)**: Added shared `pylint-home-assistant` configuration and `Pylint: Check (Code)` / `Pylint: Check (Tests)` tasks synced from `dev-workbench` (`[v334]`), with `astroid` `4.3.4`, `pylint` `4.1.5`, `pylint-home-assistant` (`derived`), and `pylint-per-file-ignores` `4.0.0` tracked in `version_matrix.json`.
+- **Prettier Markdown Exclusion (`.prettierignore`)**: Added `.prettierignore` (`*.md`, `**/*.md`) to prevent ad-hoc Prettier runs from reformatting Markdown owned by `markdownlint`.
+- **Social Preview Asset (`.github/images/wifi_ssid_mon_social_preview.png`)**: Added repository social preview image.
+
+### Changed
+
+- **Ruff & Pytest Configuration (`.validate/pyproject_common.toml`, `pyproject.toml`, `.gitignore`)**: Enforced `PLC0415` outside `tests/**`, added `required-version = ">=0.17.6"`, `extend-exclude`, `known-third-party = ["hassfest"]`, HA Core per-file ignores, `asyncio_default_fixture_loop_scope = "function"`, `addopts = "-p no:respx -p hypothesis"`, Hypothesis warning filter, expanded `codespell` `skip` paths, and `.hypothesis/` in `.gitignore`.
+- **Shared Validation Tasks & Schemas (`.vscode/tasks.json`, `.validate/ha_manifest_schema.json`, `.validate/hacs_schema.json`, `.validate/schema_timestamp.txt`)**: Synced unified validation suite tasks, JSON syntax/metaschema checks, and explicit `if/else` skip guards; added `categories`, `connectivity`, and `lorawan` properties to `ha_manifest_schema.json`, tightened `hacs_schema.json` `additionalProperties` to `false`, and bumped `schema_timestamp.txt` from `2026-09-23` to `2026-12-08`.
+- **Test Harness Migration (`tests/conftest.py`, `tests/test_config_flow.py`, `tests/test_coordinator.py`, `tests/test_init.py`, `docs/DEVELOPMENT.md`)**: Migrated `MockConfigEntry` imports, comments, and `auto_enable_custom_integrations` docstring from `pytest_homeassistant_custom_component` to `pytest_homeassistant` (`dev-workbench` `[v302]`).
+
+### Bumps
+
+- **CI Bump**: Update shared workflows (`codeql.yml`, `release.yaml`, `validate.yaml`) from `v2.0.17` (`3f917d1`) to `v2.0.21` (`377ce91`).
+- **Validate Bump**: Update `ruff` from `0.16.9` to `0.17.6` (`.pre-commit-config.yaml`, `.validate/requirements_test.txt`, `.validate/version_matrix.json`).
+- **Validate Bump**: Update `zizmor` from `1.30.1` to `1.33.1` (`.pre-commit-config.yaml`, `.validate/version_matrix.json`).
+- **Validate Bump**: Update `check-jsonschema` from `0.38.2` to `0.40.0` (`.validate/requirements_test.txt`, `.validate/version_matrix.json`).
+- **Validate Bump**: Update `mypy` from `2.4.0` to `2.4.1` (`.validate/version_matrix.json`).
+- **Validate Bump**: Update `mutmut` from `3.7.0` to `3.10.0` (`.validate/requirements_test.txt`, `.validate/version_matrix.json`).
+- **Validate Bump**: Add `hypothesis` `6.170.35` (`.validate/requirements_test.txt`, `.validate/version_matrix.json`).
+- **Validate Bump**: Replace `pytest-homeassistant-custom-component` `0.13.367` with unversioned `pytest-homeassistant` (`derived`) and `homeassistant` `stable` (`.validate/requirements_test.txt`, `.validate/version_matrix.json`).
+
+### Documentation
+
+- **HA 2026.11–2026.12 Compatibility (`docs/ha_compatibility.md`)**: Updated `Reviewed` to `2026-12-02` and `Tested against` to `2026.10.4` (`0.13.375`), mapped ledger rows to `HAC-*` IDs (`v1.5.0`–`v1.6.6`), and added `HAC-002` (`DeviceInfo` dict access), `HAC-019` (boolean entry return), `HAC-020` (`UpdateFailedUnreachable`, queued), and `HAC-022` (`SUPERVISOR_TOKEN` deprecation and 2027.6 removal, queued).
+- **Marketplace & Project Links (`README.md`)**: Updated installation, update, and uninstall sections and badges from HACS-only to Marketplace / HACS for Home Assistant 2026.11+, and added the `Other Home Assistant Projects by PlayFaster` table.
+- **Agent & Guard References (`AGENTS.md`, `docs/test_guards.md`)**: Added the `IQS and Pylint` reference, `### Adding entities` table, `test_allowed_suppressions_has_no_dead_entries` and `test_every_live_entity_belongs_to_a_device` guard entries, and updated `check_queue_format.py` path to `workbench/check_queue_format.py`.
+- **Generated Roadmap & Complexity Scorecard (`docs/ROADMAP.md`, `docs/project_complexity.md`)**: Regenerated `ROADMAP.md` from task queues via `.workbench/generate_roadmap.py` and refreshed `project_complexity.md` on `2026-12-11` (`480` tests, `100%` coverage, `1.22` tests/branch, `100.0%` assertion completeness, `6` consecutive polls depth, `108.45s`).
 
 ## [2.0.5] - 2026-10-04 - Release: Minimum Home Assistant 2025.2.0; Rejected Scan Responses in Diagnostics; Malformed Reply Fix
 
@@ -2982,3 +3033,11 @@ Initial release of the WiFi SSID Monitor integration for Home Assistant.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Entry structure — headers, titles, category headings and the split between this file and its counterpart — follows `.shared/dev_std/changelog_format.md`.
+
+---
+
+## Document Audit Status
+
+- **Headers Checked**: Initialized (Pending verification)
+- **Bullets Checked**: Initialized (Pending verification)
+- **Specification**: Follows `changelog_format.md` (maintainer engineering voice; zero data loss)

@@ -1,10 +1,12 @@
-ruff==0.16.9
-pytest-homeassistant-custom-component==0.13.367
+ruff==0.17.6
+pytest-homeassistant
 pytest-cov==7.1.0
 yamllint==1.38.0
-check-jsonschema==0.38.2
+check-jsonschema==0.40.0
 codespell==2.4.3
+hypothesis==6.170.35
 # CI installs this file; the devcontainer installs the pip list in
 # workbench/docker/Dockerfile.
-# mutmut: local mutation testing only (not in CI or version_matrix.json).
-mutmut==3.7.0
+# mutmut: mutation testing; installed in CI from this file and tracked in
+# version_matrix.json.
+mutmut==3.10.0

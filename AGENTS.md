@@ -5,6 +5,8 @@ This file provides guidance to AI coding agents when working with code in this r
 > **Read the shared conventions first:** `.shared/dev_std/agent_conventions.md` — commands (tests, lint, mypy, validation), the Windows-host `docker exec` workflow, devcontainer access, HAB/MCP for interrogating the running HA instance, the post-modification SCOPE table, code conventions, and the markdown/Python rules. That file is the single source of truth for everything shared across the integration projects; this file covers only what is specific to **ha-wifi-ssid-monitor**.
 >
 > **[!] Note:** If you edit files inside directory junctions (`.notes/` or `.shared/`), do not run container validation on them. Validate them on the Windows host from the `shared/` folder.
+>
+> **IQS and Pylint:** how a Pylint message relates to an IQS rule, which messages `exempt` silences, and where a suppression for a rule decision goes are in `.shared/iqs/info/iqs_pylint_reference.md`. A rule-linked message is not suppressed inline; `iqs_findings_triage.md` decides it.
 
 ---
 
@@ -88,6 +90,19 @@ For the service names, parameters, and descriptions see [`docs/all_sensors.md`](
 
 ## Key Patterns & Conventions
 
+### Adding entities
+
+Every new, changed, moved or removed entity follows `.shared/dev_std/adding_entities.md`, which lists each step and the standard that holds its rule. This project's specifics:
+
+| Item | This project |
+| :-- | :-- |
+| Description classes | `WifiSensorEntityDescription`, `WifiSwitchEntityDescription`, `WifiNumberEntityDescription`; binary sensor and button use entity classes |
+| Data access | `value_fn` receives the coordinator's payload in `sensor.py` |
+| Device link | `device_info` built from entry ID in `entity.py` (single device integration) |
+| Reference implementations | Sensor `count` in `sensor.py`; binary sensor `new_network` in `binary_sensor.py`; switch `stop_polling` in `switch.py`; number `scan_interval` in `number.py`; button `scan_now` in `button.py` |
+| Generated documents | "Check Sensor Manifest" regenerates `docs/all_sensors.md` and `docs/about_attribute_list.md` |
+| Mutation scope | `.validate/mutmut_modules.txt` (`parse.py`, `diagnostics.py`, `health.py`) |
+
 Shared conventions (ruff/mypy strictness, `PARALLEL_UPDATES`, `translation_key`, icons, exception tuple syntax, markdown emoji rules) are in shared conventions §4–5 (`.shared/dev_std/agent_conventions.md`). Project-specific additions:
 
 - **There is not a single `type: ignore` in this project** — zero in `custom_components/`, zero in `tests/`. Strict mypy passes without suppressions, so adding one is a signal that something is wrong with the annotation rather than with the stubs. Justify it in the commit if you add one.
@@ -123,9 +138,10 @@ Several standards here are enforced by sweeps over a **set**, not by spot checks
 | A health check in `CHECKS` | `test_every_check_has_a_firing_fixture`, `test_every_finding_is_classified_exactly_once` | Add a fixture that makes it fire, and classify it in `_EXPECTED_DRIFT` or `_EXPECTED_CAPABILITY`. |
 | A fourth `Store` | `test_async_remove_entry_deletes_every_live_store` | Add the key to `all_storage_keys()` in `const.py`, which both the coordinator and `async_remove_entry` build from. |
 | A condition only ever exercised one way | `Pytest: Check Test Coverage` reports a partial branch (`123->126` in the `Missing` column) | **Write the test.** |
-| A `# type: ignore`, `# noqa` or `# pragma: no cover` anywhere in `custom_components/` or `tests/` | `test_every_suppression_is_on_the_reviewed_allow_list`, `test_every_allowed_suppression_states_a_reason` | Add it to `ALLOWED_SUPPRESSIONS` in `tests/test_entity_hygiene.py` **with a reason**. |
+| A `# type: ignore`, `# noqa` or `# pragma: no cover` anywhere in `custom_components/` or `tests/` | `test_every_suppression_is_on_the_reviewed_allow_list`, `test_every_allowed_suppression_states_a_reason`, `test_allowed_suppressions_has_no_dead_entries` | Add it to `ALLOWED_SUPPRESSIONS` in `tests/test_entity_hygiene.py` **with a reason**, and remove the entry when the suppression goes. |
 | A control that writes an option and then publishes | `test_switch_publishes_the_post_write_state`, `test_number_publishes_the_post_write_value` | Publish **after** the write. |
 | A test that runs code without checking it | `Tests: Assertion Audit` | Assert the **observable outcome**. |
+| An entity class | `test_every_live_entity_belongs_to_a_device` | Inherit the shared base entity so every entity belongs to a device. |
 
 When you add a guard test, add its row here and its rationale to [`docs/test_guards.md`](docs/test_guards.md).
 
@@ -146,7 +162,7 @@ Shared devcontainer, MCP, and post-modification details are in shared convention
 **Nothing is recorded here, and nothing should be.** This project's open work lives in `.notes/todo.md`, `.notes/tasks/`, the cross-project chore register, the cross-project queue and [`docs/ROADMAP.md`](docs/ROADMAP.md). One command reads all of them, from `dev-workbench/`:
 
 ```bash
-uv run python scripts/check_queue_format.py --open ha-wifi-ssid-monitor
+uv run python workbench/check_queue_format.py --open ha-wifi-ssid-monitor
 ```
 
 **Which one a new item belongs in, and how to add, check and close it, is `issue_tracking_workflow.md` (`.shared/issues/issue_tracking_workflow.md`)** — authoritative, with the summary at shared conventions §8 (`.shared/dev_std/agent_conventions.md`).
